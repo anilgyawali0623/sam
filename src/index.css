@@ -1,0 +1,48 @@
+:root{--top:#3b5fc0;--bot:#e8789f;--card:#fffdfb;--ink:#1d2b4a;--soft:#ffe6ee;--pink:#ff7fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--top:#101c42;--bot:#5b2a52;--card:#222d4d;--ink:#f5f6ff;--soft:#47325a}}
+:root[data-theme="dark"]{--top:#101c42;--bot:#5b2a52;--card:#222d4d;--ink:#f5f6ff;--soft:#47325a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--top),var(--bot)) fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:28px 28px;z-index:-1}
+main{max-width:430px;margin:auto;padding:20px 16px;text-align:center}
+.card{background:var(--card);border-radius:36px;padding:18px;box-shadow:0 0 0 6px #ffffff55,0 24px 60px #0005}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);transition:width .5s}
+.scene{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:10px}
+.panda{width:165px;animation:bob 2.4s ease-in-out infinite}
+.house{width:110px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.say{background:var(--soft);border-radius:22px;padding:14px;font-size:1.3rem;font-weight:700;line-height:1.35;margin:12px 0}
+input{width:100%;font:inherit;font-size:1.1rem;padding:12px 18px;border-radius:99px;border:2px solid var(--pink);background:transparent;color:var(--ink)}
+button{font:inherit;font-size:1.15rem;font-weight:700;border:0;border-radius:99px;padding:12px 30px;margin:12px 6px 0;background:var(--pink);color:#3a1022;cursor:pointer;box-shadow:0 5px 0 #0002}
+button.no{background:#dfe4ee;color:#1d2b4a;transition:left .2s,top .2s;z-index:5}
+ul{list-style:none;padding:0;text-align:left}
+li{background:var(--soft);border-radius:14px;padding:8px 14px;margin:8px 0;overflow-wrap:anywhere}
+li b{display:block}
+.heart{position:fixed;top:-40px;font-size:24px;animation:fall 4s linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.panda{animation:none}.heart{display:none}}
+.intro{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.intro .say{animation:pop .6s both}
+.env{position:relative;width:280px;height:180px;margin:70px 0 0;padding:0;border-radius:14px;background:#f7a8c0;perspective:700px;animation:float 3s ease-in-out infinite}
+.env span{position:absolute}
+.flap{inset:0 0 auto;height:105px;background:#ff8fb1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.letter{left:20px;right:20px;top:15px;height:145px;background:#fff;border-radius:10px;color:#1d2b4a;padding-top:20px;transition:transform .9s .7s;z-index:1}
+.front{inset:0;background:#ffc2d4;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 14px 14px;z-index:2}
+.seal{left:116px;top:72px;font-size:36px;z-index:4;animation:beat 1s infinite}
+.opening{animation:none}
+.opening .flap{transform:rotateX(180deg);z-index:0}
+.opening .letter{transform:translateY(-95px)}
+.opening .seal{display:none}
+.card{animation:pop .7s both}
+.card .say{animation:pop .45s both}
+.house rect,.house path{animation:grow .7s both;transform-box:fill-box;transform-origin:bottom}
+button:not(.no):hover{filter:brightness(1.08);translate:0 -3px}
+.float{position:fixed;bottom:-40px;opacity:.6;pointer-events:none;z-index:-1;animation:rise 11s linear infinite}
+@keyframes pop{from{opacity:0;scale:.7}60%{scale:1.04}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes beat{50%{scale:1.25}}
+@keyframes grow{from{opacity:0;transform:scaleY(0)}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float{display:none}}
